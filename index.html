@@ -9,8 +9,8 @@
   <link rel="canonical" href="https://plugins.podlesnytwins.com/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/WorkSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=3">
-  <script defer src="/plugins.js?v=1"></script>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script defer src="/plugins.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -24,18 +24,19 @@
     <article class="item" id="faraway-1">
       <div class="intro">
         <h2>
-          <button class="preview" aria-haspopup="dialog" aria-controls="gallery" aria-label="Faraway. 8 скинов">
-            <img class="cover" alt="" width="2656" height="1172" src="/assets/skins/faraway-tube-glow-small.webp">
+          <button class="preview" aria-haspopup="dialog" aria-controls="gallery" aria-label="Faraway. Интерфейс">
+            <img class="cover" alt="" width="2656" height="1172" src="/assets/skins/faraway-tube-glow-small.webp"
+                 data-full="/assets/skins/faraway-tube-glow.webp">
             <span class="name">Faraway</span>
             <span class="hint">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <circle cx="12" cy="12" r="11"/><path d="M6.5 12h11M12 6.5v11" stroke-width="1.5"/>
               </svg>
-              8 скинов
+              Интерфейс
             </span>
           </button>
         </h2>
-        <p>Одной ручкой отодвигает вокал или инструмент в глубину микса.</p>
+        <p>Отодвигает вокал или инструмент вглубь микса. Одна ручка управляет тембром, компрессией, шириной стерео и уровнем отражений.</p>
       </div>
       <div class="get">
         <span class="version">1.0.98</span>
@@ -47,22 +48,13 @@
           Скачать
         </a>
       </div>
-      <template>
-        <img alt="Tube Glow" src="/assets/skins/faraway-tube-glow-small.webp" data-skin="faraway-tube-glow" data-color="#ec7f30">
-        <img alt="Deep Teal" src="/assets/skins/faraway-deep-teal-small.webp" data-skin="faraway-deep-teal" data-color="#5fd6a8">
-        <img alt="Amber" src="/assets/skins/faraway-amber-small.webp" data-skin="faraway-amber" data-color="#e0a15f">
-        <img alt="Sunset" src="/assets/skins/faraway-sunset-small.webp" data-skin="faraway-sunset" data-color="#e8794a">
-        <img alt="Violet" src="/assets/skins/faraway-violet-small.webp" data-skin="faraway-violet" data-color="#b58cf0">
-        <img alt="Ice" src="/assets/skins/faraway-ice-small.webp" data-skin="faraway-ice" data-color="#5fb8e0">
-        <img alt="Cobalt Steel" src="/assets/skins/faraway-cobalt-steel-small.webp" data-skin="faraway-cobalt-steel" data-color="#889cdd">
-        <img alt="Graphite Nickel" src="/assets/skins/faraway-graphite-nickel-small.webp" data-skin="faraway-graphite-nickel" data-color="#9faebc">
-      </template>
     </article>
     <article class="item" id="ricochet">
       <div class="intro">
         <h2>
           <button class="preview" aria-haspopup="dialog" aria-controls="gallery" aria-label="Ricochet. Интерфейс">
-            <img class="cover" alt="" width="2080" height="1120" src="/assets/skins/ricochet-deep-teal-small.webp">
+            <img class="cover" alt="" width="2080" height="1120" src="/assets/skins/ricochet-deep-teal-small.webp"
+                 data-full="/assets/skins/ricochet-deep-teal.webp">
             <span class="name">Ricochet</span>
             <span class="hint">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -72,7 +64,7 @@
             </span>
           </button>
         </h2>
-        <p>Раскидывает хэты и перкуссию по панораме в ритме партии.</p>
+        <p>Расставляет хэты и перкуссию по панораме. Позиция меняется до начала удара, даже в партии со свингом.</p>
       </div>
       <div class="get">
         <span class="version">1.7.7</span>
@@ -84,15 +76,13 @@
           Скачать
         </a>
       </div>
-      <template>
-        <img alt="Deep Teal" src="/assets/skins/ricochet-deep-teal-small.webp" data-skin="ricochet-deep-teal">
-      </template>
     </article>
     <article class="item" id="cutter">
       <div class="intro">
         <h2>
           <button class="preview" aria-haspopup="dialog" aria-controls="gallery" aria-label="Cutter. Интерфейс">
-            <img class="cover" alt="" width="1296" height="864" src="/assets/skins/cutter-graphite-nickel-small.webp">
+            <img class="cover" alt="" width="1296" height="864" src="/assets/skins/cutter-graphite-nickel-small.webp"
+                 data-full="/assets/skins/cutter-graphite-nickel.webp">
             <span class="name">Cutter</span>
             <span class="hint">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -102,7 +92,7 @@
             </span>
           </button>
         </h2>
-        <p>Укорачивает хвост бочки в темпе трека, сохраняя атаку.</p>
+        <p>Укорачивает гул бочки, сохраняя щелчок. Вы задаёте длину хвоста в долях, а плагин отсчитывает её от каждого удара.</p>
       </div>
       <div class="get">
         <span class="version">1.0.13</span>
@@ -114,25 +104,23 @@
           Скачать
         </a>
       </div>
-      <template>
-        <img alt="Graphite Nickel" src="/assets/skins/cutter-graphite-nickel-small.webp" data-skin="cutter-graphite-nickel">
-      </template>
     </article>
     <article class="item" id="inspirator">
       <div class="intro">
         <h2>
-          <button class="preview" aria-haspopup="dialog" aria-controls="gallery" aria-label="INSPIRATOR. 9 скинов">
-            <img class="cover" alt="" width="2800" height="1730" src="/assets/skins/inspirator-poster-small.webp">
+          <button class="preview" aria-haspopup="dialog" aria-controls="gallery" aria-label="INSPIRATOR. Интерфейс">
+            <img class="cover" alt="" width="2800" height="1730" src="/assets/skins/inspirator-poster-small.webp"
+                 data-full="/assets/skins/inspirator-poster.webp">
             <span class="name">INSPIRATOR</span>
             <span class="hint">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <circle cx="12" cy="12" r="11"/><path d="M6.5 12h11M12 6.5v11" stroke-width="1.5"/>
               </svg>
-              9 скинов
+              Интерфейс
             </span>
           </button>
         </h2>
-        <p>Сравнивает микс с референсом по спектру, громкости и ширине.</p>
+        <p>Сравнивает микс с референсом и предлагает настройки эквалайзера. Результат можно послушать и сохранить как пресет для <span class="nowrap">Pro-Q 4</span>.</p>
       </div>
       <div class="get">
         <span class="version">0.14.6</span>
@@ -144,28 +132,13 @@
           Скачать
         </a>
       </div>
-      <template>
-        <img alt="Плакат" src="/assets/skins/inspirator-poster-small.webp" data-skin="inspirator-poster">
-        <img alt="Slate" src="/assets/skins/inspirator-slate-small.webp" data-skin="inspirator-slate">
-        <img alt="Mondrian" src="/assets/skins/inspirator-mondrian-small.webp" data-skin="inspirator-mondrian">
-        <img alt="Малевич" src="/assets/skins/inspirator-malevich-small.webp" data-skin="inspirator-malevich">
-        <img alt="Кандинский" src="/assets/skins/inspirator-kandinsky-small.webp" data-skin="inspirator-kandinsky">
-        <img alt="Булатов 1" src="/assets/skins/inspirator-bulatov1-small.webp" data-skin="inspirator-bulatov1">
-        <img alt="Булатов 3" src="/assets/skins/inspirator-bulatov3-small.webp" data-skin="inspirator-bulatov3">
-        <img alt="Куинджи" src="/assets/skins/inspirator-kuindzhi-small.webp" data-skin="inspirator-kuindzhi">
-        <img alt="Айвазовский" src="/assets/skins/inspirator-aivazovsky-small.webp" data-skin="inspirator-aivazovsky">
-      </template>
     </article>
   </main>
 
-  <dialog id="gallery" aria-labelledby="gallery-name" aria-describedby="caption">
+  <dialog id="gallery" aria-labelledby="gallery-name">
     <div class="viewer">
       <div class="toolbar">
         <h2 id="gallery-name"></h2>
-        <div id="caption" aria-live="polite" aria-atomic="true">
-          <span id="skin-name"></span>
-          <span id="position"></span>
-        </div>
         <button class="round" id="close" aria-label="Закрыть" autofocus>
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
         </button>
@@ -175,15 +148,6 @@
           <img id="screen" alt="" draggable="false">
         </button>
         <p id="load-error" role="alert" hidden>Не удалось загрузить снимок. <button id="retry">Повторить</button></p>
-      </div>
-      <div class="controls" hidden>
-        <button id="prev" class="round" aria-label="Предыдущий скин">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg>
-        </button>
-        <div class="filmstrip" role="group" aria-label="Скины"></div>
-        <button id="next" class="round" aria-label="Следующий скин">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg>
-        </button>
       </div>
     </div>
   </dialog>
