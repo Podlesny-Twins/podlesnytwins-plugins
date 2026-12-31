@@ -1,29 +1,10 @@
-@font-face {
-  font-family: 'Work Sans';
-  src: url('/assets/fonts/WorkSans-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Work Sans';
-  src: url('/assets/fonts/WorkSans-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Work Sans';
-  src: url('/assets/fonts/WorkSans-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html {
   background: #101012;
   color: #f5f5f7;
   color-scheme: dark;
-  --secondary: #b9b9c0;
+  --secondary: #aaaab3;
   --line: 1px solid #333337;
   --cover: clamp(165px, 16vw, 202px);
   --gutter: clamp(22px, 3vw, 40px);
@@ -31,8 +12,8 @@ html {
 body {
   margin: auto;
   width: min(100% - 80px, 1110px);
-  font: 400 18px/1.43 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  font-size: 1.0625rem;
+  line-height: 1.48;
 }
 button, a {
   appearance: none;
@@ -58,8 +39,10 @@ h1 img { width: 172px; height: auto; }
 .choose button {
   padding: 0 20px;
   min-height: 36px;
-  font-size: 15px;
+  font-size: .9375rem;
   font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.01em;
   border-radius: 99px;
   color: #c6c6ce;
   transition: background-color .18s, color .18s;
@@ -74,12 +57,19 @@ main { padding-bottom: 42px; }
 }
 .intro { position: relative; padding-left: calc(var(--cover) + var(--gutter)); }
 h2 {
-  font-size: clamp(37px, 4.1vw, 54px);
+  font-size: clamp(2.125rem, 1rem + 2.35vw, 2.875rem);
   line-height: 1.08;
   font-weight: 600;
-  letter-spacing: -.04em;
+  letter-spacing: -.035em;
 }
-.preview { gap: 17px; letter-spacing: inherit; text-align: left; }
+.preview {
+  gap: 16px;
+  letter-spacing: inherit;
+  text-align: left;
+  min-height: 1.08em;
+}
+.name { margin-inline-start: -.04em; }
+#inspirator .name { font-size: .92em; letter-spacing: -.022em; }
 .cover {
   position: absolute;
   top: 50%;
@@ -94,17 +84,29 @@ h2 {
 #cutter .cover { width: calc(var(--cover) * .84); left: calc(var(--cover) * .08); }
 .hint {
   gap: 7px;
-  font: 400 14px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-  letter-spacing: -.01em;
+  font: 450 var(--label)/1.25 var(--type);
+  letter-spacing: normal;
   color: var(--secondary);
   white-space: nowrap;
   transition: color .18s;
 }
-.hint svg { color: #a4a4ac; }
-p { margin-top: 9px; color: #bbbcc2; letter-spacing: -.012em; text-wrap: pretty; }
+.hint svg { width: 1.32em; height: 1.32em; }
+p { color: #c4c4cc; }
+.intro p {
+  max-width: 68ch;
+  margin-top: .575rem;
+  text-wrap: balance;
+}
 .nowrap { white-space: nowrap; }
 .get { gap: 26px; flex-shrink: 0; }
-.version { color: var(--secondary); font-size: 15px; font-variant-numeric: tabular-nums; }
+.version {
+  color: var(--secondary);
+  font-size: var(--label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .012em;
+  line-height: 1.25;
+}
 .download {
   justify-content: center;
   gap: 9px;
@@ -112,9 +114,10 @@ p { margin-top: 9px; color: #bbbcc2; letter-spacing: -.012em; text-wrap: pretty;
   border-radius: 32px;
   background: #f5f5f7;
   color: #161619;
-  font-size: 16px;
-  letter-spacing: -.02em;
-  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: -.008em;
+  font-weight: 550;
   padding: 0 24px;
   transition: background-color .18s;
 }
@@ -146,7 +149,7 @@ dialog::backdrop {
   padding: 6px;
 }
 .toolbar { display: flex; align-items: center; gap: 22px; }
-.toolbar h2 { font-size: clamp(23px, 3vw, 34px); }
+.toolbar h2 { font-size: clamp(1.5rem, .75rem + 1.7vw, 2.125rem); letter-spacing: -.027em; }
 #close { margin-left: auto; }
 .round {
   display: grid;
@@ -195,25 +198,23 @@ dialog::backdrop {
   .round:hover { background: #44444a; }
 }
 
-@media (max-width: 1000px) {
-  body { width: calc(100% - 48px); font-size: 17px; }
+@media (max-width: 62.5rem) {
+  body { width: calc(100% - 48px); font-size: 1rem; }
   .get { gap: 16px; }
   .download { padding: 0 18px; }
   .preview { gap: 12px; }
-  .hint { font-size: 13px; }
 }
-@media (min-width: 741px) and (max-width: 890px) {
+@media (width > 46.25rem) and (max-width: 55.625rem) {
   html { --cover: 142px; }
   .get { flex-direction: column-reverse; gap: 9px; }
-  .get .version { font-size: 14px; }
-  h2 { font-size: 34px; }
+  h2 { font-size: 2.125rem; }
 }
-@media (max-width: 740px) {
+@media (max-width: 46.25rem) {
   html { --cover: clamp(98px, 32vw, 164px); }
   body { width: calc(100% - 40px); }
   header { padding: 24px 0 18px; flex-wrap: wrap; gap: 10px; }
   h1 img { width: clamp(107px, 34vw, 150px); }
-  .choose button { font-size: 13px; padding: 0 10px; }
+  .choose button { font-size: var(--label); padding: 0 10px; }
   .item { display: block; padding: 22px 0; }
   .intro { padding: 0; }
   .preview {
@@ -225,14 +226,13 @@ dialog::backdrop {
     min-height: calc(var(--cover) * .62);
     gap: 7px;
   }
-  h2 { font-size: clamp(26px, 8.45vw, 42px); }
+  h2 { font-size: clamp(1.625rem, .5rem + 6.5vw, 2.5rem); letter-spacing: -.03em; }
   .cover, #cutter .cover { left: auto; right: 0; }
   #cutter .cover { right: calc(var(--cover) * .08); }
-  .hint { gap: 5px; font-size: 13px; }
-  .hint svg { width: 17px; height: 17px; }
+  .hint { gap: 5px; }
   .get { flex-direction: row-reverse; justify-content: flex-end; gap: 18px; margin-top: 15px; }
-  .download { font-size: 15px; min-height: 44px; }
-  p { font-size: 16px; margin-top: 11px; }
+  .download { font-size: .9375rem; min-height: 44px; }
+  .intro p { margin-top: .75rem; line-height: 1.45; }
   dialog { width: calc(100% - 12px); }
   .stage:has(#zoom[aria-pressed="true"]) {
     aspect-ratio: auto;
@@ -240,14 +240,19 @@ dialog::backdrop {
   }
   #zoom[aria-pressed="true"] #screen { width: max(190vw, 810px); }
 }
-@media (max-width: 359px) {
+@media (max-width: 22.4375rem) {
   body { width: calc(100% - 32px); }
   .choose button { padding: 0 8px; }
+}
+@media (max-width: 18rem) {
+  .preview { align-items: start; }
+  .preview .cover, #cutter .cover { position: static; transform: none; margin-block-end: .5rem; }
+  .get { flex-wrap: wrap; }
 }
 @media (max-height: 500px) {
   .viewer { max-height: 99dvh; gap: 4px; }
   .toolbar { gap: 16px; }
-  .toolbar h2 { font-size: 21px; }
+  .toolbar h2 { font-size: 1.3125rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

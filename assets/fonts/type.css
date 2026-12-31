@@ -1,0 +1,36 @@
+@font-face {
+  font-family: 'Work Sans';
+  src: url('/assets/fonts/WorkSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Work Sans';
+  src: url('/assets/fonts/WorkSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Work Sans';
+  src: url('/assets/fonts/WorkSans-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* The supplied Work Sans covers Latin. Use one Cyrillic face on every OS. */
+@font-face {
+  font-family: 'Golos Text';
+  src: url('/assets/fonts/GolosText-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --type: 'Work Sans', 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --label: .875rem;
+  font-family: var(--type);
+  font-kerning: normal;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}

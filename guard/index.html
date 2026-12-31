@@ -6,14 +6,9 @@
   <title>Плагины Podlesny Twins</title>
   <meta name="robots" content="noindex, nofollow, noarchive">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GolosText-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/type.css?v=1">
   <style>
-    @font-face {
-      font-family: 'Work Sans';
-      src: url('/assets/fonts/WorkSans-Regular.woff2') format('woff2');
-      font-weight: 400;
-      font-display: swap;
-    }
-
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
@@ -21,9 +16,8 @@
       margin: 0;
       background: #101012;
       color: #fff;
-      font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
       font-weight: 400;
-      -webkit-font-smoothing: auto;
+      line-height: 1.45;
     }
 
     .gate {
@@ -66,13 +60,13 @@
       padding: 10px 0;
     }
     .gate-line input:focus { outline: none; }
-    .gate-line input::placeholder { color: rgba(255, 255, 255, 0.4); }
+    .gate-line input::placeholder { color: #aaaab3; opacity: 1; }
 
     .gate-line button {
       flex: none;
       border: 0;
       background: transparent;
-      color: rgba(255, 255, 255, 0.4);
+      color: #aaaab3;
       font: inherit;
       font-size: 1.125rem;
       line-height: 1;
@@ -86,7 +80,7 @@
 
     .gate-error {
       margin: 12px 0 0;
-      font-size: 0.8125rem;
+      font-size: var(--label);
       line-height: 1.5;
       color: #ff8080;
     }
