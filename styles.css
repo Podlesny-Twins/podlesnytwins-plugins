@@ -51,7 +51,7 @@ body {
 main {
   width: min(100% - 32px, 1040px);
   margin: 0 auto;
-  padding: clamp(32px, 8vh, 96px) 0;
+  padding: clamp(24px, 5vh, 64px) 0;
 }
 
 .item {
@@ -61,7 +61,7 @@ main {
   justify-content: space-between;
   gap: 20px 32px;
   min-height: 132px;
-  padding: 28px 0;
+  padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -71,12 +71,20 @@ h2 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  font-size: clamp(2.25rem, 6vw, 4.25rem);
   line-height: 1;
   letter-spacing: .02em;
 }
 
-.digit { font-family: var(--font-body); font-weight: 700; font-size: .8em; }
+.intro { flex: 1 1 360px; min-width: 0; }
+.intro p {
+  max-width: 36em;
+  margin: 10px 0 0;
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  line-height: 1.38;
+  color: #d6d6dc;
+  text-wrap: pretty;
+}
 
 .get { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -100,6 +108,8 @@ h2 {
 .btn:hover { background: transparent; color: var(--ink); }
 .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-@media (max-width: 560px) {
-  .get, .btn { width: 100%; }
+@media (max-width: 740px) {
+  .intro, .get { flex-basis: 100%; }
+  .btn { min-width: 0; flex: 1; padding: 12px 6px; min-height: 52px; font-size: 1.125rem; }
+  h2 { font-size: clamp(1.875rem, 10.5vw, 3.5rem); }
 }

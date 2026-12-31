@@ -10,7 +10,7 @@
    запрет — это Cloudflare Access или приватный хостинг, не этот файл. */
 (function () {
   var KEY = 'pt_site_guard';
-  var TOKEN = 'b14b95142810212a037dc7767f0a539ee6a562d5daec5e80de6390825dc9a4c1';
+  var TOKEN = '9f95ed2d1761efbe60f73082a125cf17b4de1d0485621a81b3bb42b1921ea118';
   var GUARD = '/guard/';
 
   var path = location.pathname;
