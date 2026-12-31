@@ -8,6 +8,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/GolosText-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/type.css?v=1">
+  <script defer src="/visit.js?v=1"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -103,10 +104,10 @@
     <div class="gate-inner">
       <img class="gate-logo" src="/assets/podlesny-twins.svg" alt="Podlesny Twins" width="320" height="85">
 
-      <form id="gate-form" novalidate>
+      <form id="gate-form" method="post" novalidate>
         <label class="sr-only" for="gate-pass">Пароль</label>
         <div class="gate-line">
-          <input type="password" id="gate-pass" name="password" placeholder="Пароль"
+          <input type="password" id="gate-pass" placeholder="Пароль"
                  autocomplete="current-password" autocapitalize="off"
                  spellcheck="false" required autofocus>
           <button type="submit" id="gate-submit" aria-label="Войти">&rarr;</button>
@@ -163,11 +164,84 @@
 
     var unlocked = false;
     try { unlocked = localStorage.getItem(KEY) === TOKEN; } catch (e) {}
-    if (unlocked) { location.replace(safeNext()); return; }
+    if (unlocked && !new URLSearchParams(location.search).has('stats')) {
+      location.replace(safeNext());
+      return;
+    }
+
+    // Отчёт выдаёт сервер. Данные и ключ живут только до закрытия отчёта.
+    async function openReport(value) {
+      const bytes = new TextEncoder();
+      const material = await crypto.subtle.importKey(
+        'raw', bytes.encode(value), 'PBKDF2', false, ['deriveBits']
+      );
+      const bits = await crypto.subtle.deriveBits({
+        name: 'PBKDF2', hash: 'SHA-256', iterations: 600000,
+        salt: bytes.encode('plugins.podlesnytwins.com/report/v1')
+      }, material, 256);
+      const key = Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, '0')).join('');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      let response;
+      try {
+        response = await fetch('https://podlesny-plugins-metrics.uho-za-uho.workers.dev/report', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({key}), signal: controller.signal,
+          credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer'
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+      if (response.status === 401 || response.status === 429) {
+        say(response.status === 401 ? 'Пароль не подходит.' : 'Слишком много попыток. Повторите через минуту.');
+        submit.disabled = false;
+        input.select();
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = '/guard/report.css?v=1';
+      const ready = new Promise((resolve, reject) => {
+        style.onload = resolve;
+        style.onerror = reject;
+      });
+      document.head.append(style);
+      const [data, {showReport}] = await Promise.all([
+        response.json(), import('./report.js?v=1'), ready
+      ]);
+      const gate = document.querySelector('.gate');
+      const title = document.title;
+      const expires = Date.now() + 15 * 60 * 1000;
+      function checkTime() {
+        if (Date.now() >= expires) exit();
+      }
+      function exit() {
+        clearTimeout(timeout);
+        window.removeEventListener('pagehide', exit);
+        document.removeEventListener('visibilitychange', checkTime);
+        document.getElementById('report')?.remove();
+        style.remove();
+        document.title = title;
+        gate.hidden = false;
+        submit.disabled = false;
+        input.value = '';
+        input.focus();
+      }
+      showReport(data, exit);
+      const timeout = setTimeout(exit, expires - Date.now());
+      window.addEventListener('pagehide', exit);
+      document.addEventListener('visibilitychange', checkTime);
+      gate.hidden = true;
+      input.value = '';
+      document.title = 'Статистика · Podlesny Twins';
+      history.replaceState(null, '', '/guard/?stats=1');
+    }
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       var value = input.value;
+      if (submit.disabled) return;
       if (!value) { input.focus(); return; }
 
       // crypto.subtle живёт только в защищённом контексте: по http или
@@ -180,12 +254,7 @@
       submit.disabled = true;
       say('');
       digest(value).then(function (hash) {
-        if (hash !== TOKEN) {
-          submit.disabled = false;
-          say('Пароль не подходит.');
-          input.select();
-          return;
-        }
+        if (hash !== TOKEN) return openReport(value);
         try { localStorage.setItem(KEY, TOKEN); } catch (e) {}
         location.replace(safeNext());
       }).catch(function () {

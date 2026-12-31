@@ -26,5 +26,16 @@
   // Парсер продолжает работать, пока навигация не началась: без этого
   // на секунду успевает мелькнуть шапка сайта.
   document.documentElement.style.visibility = 'hidden';
+  // После перенаправления браузер уже покажет наш собственный домен.
+  // До перехода сохраняем только имя внешнего сайта, без адреса страницы.
+  try {
+    sessionStorage.removeItem('pt_entry');
+    if (document.referrer) {
+      var ref = new URL(document.referrer);
+      if (ref.origin !== location.origin && /^https?:$/.test(ref.protocol)) {
+        sessionStorage.setItem('pt_entry', ref.hostname);
+      }
+    }
+  } catch (e) {}
   location.replace(GUARD + '?next=' + encodeURIComponent(path + location.search + location.hash));
 })();
